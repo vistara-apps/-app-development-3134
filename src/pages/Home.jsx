@@ -11,7 +11,7 @@ const Home = () => {
         <h1 className="vintage-title">Vintage Recipe Vault</h1>
         <p className="vintage-subtitle">Rediscover lost culinary treasures through authenticated, illustrated vintage recipes</p>
         
-        <div className="vintage-card" style={{ maxWidth: '800px', margin: '2rem auto', textAlign: 'left' }}>
+        <div className="vintage-card fade-in" style={{ maxWidth: '800px', margin: '2rem auto', textAlign: 'left' }}>
           <h2 style={{ textAlign: 'center', marginBottom: '2rem' }}>Welcome to a Culinary Journey Through Time</h2>
           
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2rem', marginBottom: '2rem' }}>
@@ -54,7 +54,7 @@ const Home = () => {
           </div>
         </div>
 
-        <div className="vintage-card" style={{ maxWidth: '600px', margin: '2rem auto', backgroundColor: 'rgba(139, 105, 20, 0.1)' }}>
+        <div className="vintage-card fade-in" style={{ maxWidth: '600px', margin: '2rem auto', backgroundColor: 'rgba(139, 105, 20, 0.1)', animationDelay: '0.3s' }}>
           <h3 style={{ textAlign: 'center', marginBottom: '1rem' }}>Premium Features</h3>
           <p style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
             Unlock exclusive content with our premium subscription for just $9.99/month
