@@ -23,12 +23,17 @@ const RecipeCard = ({ recipe }) => {
   };
 
   return (
-    <Link to={`/recipe/${recipe.id}`} className="recipe-card fade-in">
+    <Link 
+      to={`/recipe/${recipe.id}`} 
+      className="recipe-card fade-in"
+      aria-label={`View recipe for ${recipe.name} from ${recipe.era}`}
+    >
       <div style={{ position: 'relative' }}>
         <img 
           src={recipe.illustration} 
-          alt={recipe.name}
+          alt={`Vintage illustration of ${recipe.name}`}
           className="recipe-image"
+          loading="lazy"
         />
         
         {user && (
@@ -49,11 +54,14 @@ const RecipeCard = ({ recipe }) => {
               cursor: 'pointer',
               transition: 'all 0.3s ease'
             }}
+            aria-label={isFavorited ? `Remove ${recipe.name} from favorites` : `Add ${recipe.name} to favorites`}
+            title={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
           >
             <Heart
               size={20}
               fill={isFavorited ? '#e74c3c' : 'none'}
               color={isFavorited ? '#e74c3c' : '#666'}
+              aria-hidden="true"
             />
           </button>
         )}

@@ -1,25 +1,23 @@
-import React, { useState, useMemo } from 'react';
+import React from 'react';
 import { mockRecipes } from '../data/recipes';
 import RecipeCard from '../components/RecipeCard';
 import RecipeFilters from '../components/RecipeFilters';
+import LoadingSpinner from '../components/LoadingSpinner';
+import SkeletonCard from '../components/SkeletonCard';
+import EmptyState from '../components/EmptyState';
+import SearchAutocomplete from '../components/SearchAutocomplete';
+import { useRecipeSearch } from '../hooks/useRecipeSearch';
 
 const Recipes = () => {
-  const [filters, setFilters] = useState({
-    era: 'All Eras',
-    cuisine: 'All Cuisines',
-    search: ''
-  });
-
-  const filteredRecipes = useMemo(() => {
-    return mockRecipes.filter(recipe => {
-      const matchesEra = filters.era === 'All Eras' || recipe.era === filters.era;
-      const matchesCuisine = filters.cuisine === 'All Cuisines' || recipe.cuisine === filters.cuisine;
-      const matchesSearch = recipe.name.toLowerCase().includes(filters.search.toLowerCase()) ||
-                           recipe.description.toLowerCase().includes(filters.search.toLowerCase());
-      
-      return matchesEra && matchesCuisine && matchesSearch;
-    });
-  }, [filters]);
+  const {
+    filters,
+    filteredRecipes,
+    filterOptions,
+    searchSuggestions,
+    isLoading,
+    updateFilter,
+    clearFilters
+  } = useRecipeSearch(mockRecipes);
 
   return (
     <div className="container">
@@ -29,23 +27,55 @@ const Recipes = () => {
           Discover authentic recipes from across the ages
         </p>
 
-        <RecipeFilters filters={filters} onFilterChange={setFilters} />
-
-        <div style={{ marginBottom: '2rem', textAlign: 'center', color: '#666' }}>
-          Showing {filteredRecipes.length} recipe{filteredRecipes.length !== 1 ? 's' : ''}
+        <div style={{ marginBottom: '2rem', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
+          <SearchAutocomplete
+            value={filters.search}
+            onChange={(value) => updateFilter('search', value)}
+            suggestions={searchSuggestions}
+            placeholder="Search recipes, ingredients..."
+          />
         </div>
 
-        <div className="recipe-grid">
-          {filteredRecipes.map(recipe => (
-            <RecipeCard key={recipe.id} recipe={recipe} />
-          ))}
+        <RecipeFilters 
+          filters={filters} 
+          onFilterChange={updateFilter}
+          filterOptions={filterOptions}
+          onClearFilters={clearFilters}
+        />
+
+        <div style={{ marginBottom: '2rem', textAlign: 'center', color: '#666', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+          <span>
+            Showing {filteredRecipes.length} recipe{filteredRecipes.length !== 1 ? 's' : ''}
+          </span>
+          {(filters.search || filters.era !== 'All Eras' || filters.cuisine !== 'All Cuisines') && (
+            <button 
+              onClick={clearFilters}
+              className="vintage-button secondary"
+              style={{ padding: '0.5rem 1rem', fontSize: '0.9rem' }}
+            >
+              Clear Filters
+            </button>
+          )}
         </div>
 
-        {filteredRecipes.length === 0 && (
-          <div style={{ textAlign: 'center', padding: '4rem 0', color: '#666' }}>
-            <h3>No recipes found</h3>
-            <p>Try adjusting your filters to see more recipes.</p>
+        {isLoading ? (
+          <div className="recipe-grid">
+            {Array.from({ length: 6 }, (_, i) => (
+              <SkeletonCard key={i} />
+            ))}
           </div>
+        ) : filteredRecipes.length > 0 ? (
+          <div className="recipe-grid">
+            {filteredRecipes.map(recipe => (
+              <RecipeCard key={recipe.id} recipe={recipe} />
+            ))}
+          </div>
+        ) : (
+          <EmptyState 
+            type="search"
+            actionText="Clear Filters"
+            onAction={clearFilters}
+          />
         )}
       </section>
     </div>

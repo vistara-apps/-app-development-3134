@@ -1,33 +1,27 @@
 import React from 'react';
+import { SlidersHorizontal, ArrowUpDown } from 'lucide-react';
 
-const RecipeFilters = ({ filters, onFilterChange }) => {
-  const eras = [
-    'All Eras',
-    'Medieval Period (1200s)',
-    'Colonial America (1750s)',
-    'Victorian Era (1850s)',
-    'Edwardian Era (1900s)',
-    '1920s Jazz Age',
-    'Great Depression (1930s)'
-  ];
-
-  const cuisines = [
-    'All Cuisines',
-    'American',
-    'British',
-    'European'
-  ];
+const RecipeFilters = ({ filters, onFilterChange, filterOptions, onClearFilters }) => {
+  const { eras, cuisines, sortOptions } = filterOptions;
 
   return (
     <div className="filters">
-      <h3 className="filter-title">Filter Recipes</h3>
+      <div className="filter-header">
+        <h3 className="filter-title">
+          <SlidersHorizontal size={20} aria-hidden="true" />
+          Filter & Sort
+        </h3>
+      </div>
+      
       <div className="filter-row">
         <div className="filter-group">
-          <label className="filter-label">Era</label>
+          <label className="filter-label" htmlFor="era-filter">Era</label>
           <select
+            id="era-filter"
             className="vintage-input"
             value={filters.era}
-            onChange={(e) => onFilterChange({ ...filters, era: e.target.value })}
+            onChange={(e) => onFilterChange('era', e.target.value)}
+            aria-label="Filter by historical era"
           >
             {eras.map(era => (
               <option key={era} value={era}>
@@ -38,11 +32,13 @@ const RecipeFilters = ({ filters, onFilterChange }) => {
         </div>
 
         <div className="filter-group">
-          <label className="filter-label">Cuisine</label>
+          <label className="filter-label" htmlFor="cuisine-filter">Cuisine</label>
           <select
+            id="cuisine-filter"
             className="vintage-input"
             value={filters.cuisine}
-            onChange={(e) => onFilterChange({ ...filters, cuisine: e.target.value })}
+            onChange={(e) => onFilterChange('cuisine', e.target.value)}
+            aria-label="Filter by cuisine type"
           >
             {cuisines.map(cuisine => (
               <option key={cuisine} value={cuisine}>
@@ -53,14 +49,37 @@ const RecipeFilters = ({ filters, onFilterChange }) => {
         </div>
 
         <div className="filter-group">
-          <label className="filter-label">Search</label>
-          <input
-            type="text"
+          <label className="filter-label" htmlFor="sort-filter">
+            <ArrowUpDown size={16} aria-hidden="true" />
+            Sort By
+          </label>
+          <select
+            id="sort-filter"
             className="vintage-input"
-            placeholder="Search recipes..."
-            value={filters.search}
-            onChange={(e) => onFilterChange({ ...filters, search: e.target.value })}
-          />
+            value={filters.sortBy}
+            onChange={(e) => onFilterChange('sortBy', e.target.value)}
+            aria-label="Sort recipes by"
+          >
+            {sortOptions.map(option => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="filter-group">
+          <label className="filter-label" htmlFor="sort-order">Order</label>
+          <select
+            id="sort-order"
+            className="vintage-input"
+            value={filters.sortOrder}
+            onChange={(e) => onFilterChange('sortOrder', e.target.value)}
+            aria-label="Sort order"
+          >
+            <option value="asc">A-Z / Low-High</option>
+            <option value="desc">Z-A / High-Low</option>
+          </select>
         </div>
       </div>
     </div>
